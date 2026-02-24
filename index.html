@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nafisha Haque | Full Stack Developer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#ffffff;
+    color:#1a202c;
+    scroll-behavior:smooth;
+    position:relative;
+    overflow-x:hidden;
+}
+
+nav{
+    position:fixed;
+    width:100%;
+    background:#2d3748;
+    padding:20px 0;
+    text-align:center;
+    z-index:1000;
+    box-shadow:0 2px 10px rgba(45,55,72,0.1);
+}
+
+nav a{
+    color:#ffffff;
+    margin:0 20px;
+    text-decoration:none;
+    font-weight:500;
+    transition:all 0.3s ease;
+    position:relative;
+}
+
+nav a::after{
+    content:'';
+    position:absolute;
+    bottom:-5px;
+    left:0;
+    width:0;
+    height:2px;
+    background:#ffffff;
+    transition:width 0.3s ease;
+}
+
+nav a:hover::after{
+    width:100%;
+}
+
+nav a:hover{
+    opacity:0.8;
+}
+
+section{
+    padding:120px 10%;
+    position:relative;
+    z-index:1;
+}
+
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    animation:fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.hero h1{
+    font-size:56px;
+    animation:slideInDown 0.8s ease-out;
+    color:#2d3748;
+}
+
+@keyframes slideInDown{
+    from{
+        opacity:0;
+        transform:translateY(-50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.hero span{
+    color:#1a202c;
+    font-weight:700;
+}
+
+.hero p{
+    margin-top:20px;
+    font-size:20px;
+    color:#475569;
+    max-width:700px;
+    line-height:1.6;
+}
+
+.btn{
+    margin-top:30px;
+    padding:14px 32px;
+    background:#2d3748;
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+    border-radius:50px;
+    transition:all 0.3s ease;
+    box-shadow:0 4px 15px rgba(45,55,72,0.3);
+}
+
+.btn:hover{
+    background:#1a202c;
+    transform:translateY(-3px);
+    box-shadow:0 6px 20px rgba(45,55,72,0.4);
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+    font-size:36px;
+    color:#2d3748;
+    font-weight:700;
+    position:relative;
+}
+
+.section-title::after{
+    content:'';
+    display:block;
+    width:80px;
+    height:4px;
+    background:#2d3748;
+    margin:15px auto 0;
+    border-radius:2px;
+}
+
+.card{
+    background:#f8fafc;
+    padding:30px;
+    border-radius:15px;
+    margin-bottom:25px;
+    transition:all 0.4s ease;
+    border:2px solid #e2e8f0;
+    position:relative;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 30px rgba(45,55,72,0.15);
+    border-color:#2d3748;
+}
+
+.card h3{
+    color:#2d3748;
+    margin-bottom:15px;
+    font-size:22px;
+}
+
+.card p{
+    color:#475569;
+    line-height:1.7;
+}
+
+.skills-list{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.timeline{
+    position:relative;
+    max-width:1000px;
+    margin:0 auto;
+}
+
+.timeline-item{
+    margin-bottom:40px;
+    position:relative;
+    padding-left:50px;
+}
+
+.timeline-item::before{
+    content:'';
+    position:absolute;
+    left:15px;
+    top:5px;
+    width:15px;
+    height:15px;
+    border-radius:50%;
+    background:#2d3748;
+    box-shadow:0 0 10px rgba(45,55,72,0.3);
+}
+
+.timeline-item::after{
+    content:'';
+    position:absolute;
+    left:21px;
+    top:20px;
+    width:2px;
+    height:calc(100% + 20px);
+    background:#cbd5e1;
+}
+
+.timeline-item:last-child::after{
+    display:none;
+}
+
+.achievement-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.achievement-card{
+    background:#f8fafc;
+    padding:25px;
+    border-radius:15px;
+    border:2px solid #e2e8f0;
+    transition:all 0.3s ease;
+    text-align:center;
+}
+
+.achievement-card:hover{
+    transform:translateY(-5px);
+    border-color:#2d3748;
+    box-shadow:0 8px 25px rgba(45,55,72,0.15);
+}
+
+.achievement-icon{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+.contact-links{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    margin-top:30px;
+}
+
+.contact-links a{
+    display:inline-flex;
+    align-items:center;
+    padding:12px 25px;
+    background:#f8fafc;
+    color:#2d3748;
+    text-decoration:none;
+    border-radius:50px;
+    border:2px solid #2d3748;
+    transition:all 0.3s ease;
+    cursor:pointer;
+    font-weight:500;
+}
+
+.contact-links a:hover{
+    background:#2d3748;
+    color:#ffffff;
+    transform:translateY(-3px);
+    box-shadow:0 5px 15px rgba(45,55,72,0.3);
+}
+
+footer{
+    text-align:center;
+    padding:40px;
+    background:#2d3748;
+    color:#ffffff;
+    margin-top:50px;
+    border-top:3px solid #1a202c;
+}
+
+@media (max-width:768px){
+    .hero h1{
+        font-size:36px;
+    }
+    .section-title{
+        font-size:28px;
+    }
+    nav a{
+        margin:0 10px;
+        font-size:14px;
+    }
+}
+</style>
+</head>
+<body>
+
+<nav>
+<a href="#about">About</a>
+<a href="#education">Education</a>
+<a href="#experience">Experience</a>
+<a href="#projects">Projects</a>
+<a href="#skills">Skills</a>
+<a href="#achievements">Achievements</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section class="hero">
+<h1>Hi, I'm <span>Nafisha Haque</span></h1>
+<p>Computer Science Engineer passionate about Backend Development, Full Stack Applications, and Data Structures & Algorithms.</p>
+<a href="#projects" class="btn">View My Work</a>
+</section>
+
+<section id="about">
+<h2 class="section-title">About Me</h2>
+<div class="card">
+<p>
+I am a B.Tech Computer Science Engineering student with a strong passion for building scalable backend systems and solving complex problems. My journey in programming has equipped me with hands-on experience in developing full-stack applications using modern technologies like React, Node.js, Express, MySQL, and MongoDB.
+</p>
+<p style="margin-top:15px;">
+Beyond just coding, I believe in writing clean, maintainable, and efficient code. I regularly practice Data Structures and Algorithms to sharpen my problem-solving skills and improve algorithmic thinking. I'm particularly interested in backend architecture, API development, and database optimization.
+</p>
+<p style="margin-top:15px;">
+I'm constantly learning new technologies and frameworks to stay updated with industry trends. Whether it's debugging a complex issue, optimizing application performance, or architecting a new feature from scratch, I approach every challenge with curiosity and determination.
+</p>
+<p style="margin-top:15px;">
+When I'm not coding, I enjoy exploring new tools, contributing to open-source projects, and sharing knowledge with the developer community. I'm always open to collaboration and exciting opportunities to grow as a software engineer.
+</p>
+</div>
+</section>
+
+<section id="education">
+<h2 class="section-title">Education</h2>
+<div class="timeline">
+<div class="timeline-item">
+<div class="card">
+<h3>🎓 B.Tech in Computer Science Engineering</h3>
+<p style="color:#38bdf8; margin:10px 0;">2023 - 2027</p>
+<p style="margin-top:10px;">
+Focused on core computer science fundamentals including Data Structures, Algorithms, Database Management Systems, Operating Systems, and Software Engineering.
+</p>
+<p style="margin-top:10px; color:#94a3b8;">
+Relevant Coursework: Object-Oriented Programming, Web Development, Computer Networks, Cloud Computing
+</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="experience">
+<h2 class="section-title">Experience & Projects Work</h2>
+<div class="timeline">
+<div class="timeline-item">
+<div class="card">
+<h3>💼 Full Stack Developer - Personal Projects</h3>
+<p style="color:#38bdf8; margin:10px 0;">2023 - Present</p>
+<p style="margin-top:10px;">
+• Developed and deployed multiple full-stack applications using MERN stack<br>
+• Implemented RESTful APIs with authentication and authorization<br>
+• Optimized database queries resulting in improved application performance<br>
+• Collaborated with peers on open-source projects and code reviews
+</p>
+</div>
+</div>
+<div class="timeline-item">
+<div class="card">
+<h3>💻 Problem Solver - Competitive Programming</h3>
+<p style="color:#38bdf8; margin:10px 0;">2022 - Present</p>
+<p style="margin-top:10px;">
+• Actively solving Data Structures and Algorithms problems<br>
+• Practice on various coding platforms to improve problem-solving skills<br>
+• Focus on optimizing time and space complexity<br>
+• Participate in coding challenges and hackathons
+</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="projects">
+<h2 class="section-title">Projects</h2>
+
+<div class="card">
+<h3>QuizzyPop – Full Stack Quiz Platform</h3>
+<p>
+Developed using React, Node.js, Express, MySQL/MongoDB.
+Includes category selection, timed questions, and dynamic score tracking.
+Focused on performance optimization and scalable backend logic.
+</p>
+</div>
+
+<div class="card">
+<h3>AI Weather Forecaster</h3>
+<p>
+Real-time weather forecasting app integrated with OpenWeatherMap API.
+Includes 5-day forecast planning and interactive chatbot feature.
+Built using React and Node.js.
+</p>
+</div>
+
+<div class="card" style="text-align:center; background:#172033;">
+<p style="font-size:16px;">
+<strong>...and many more projects available on my GitHub!</strong>
+</p>
+<p style="margin-top:10px; color:#94a3b8;">
+Check out my <a href="https://github.com/NAFISHAHAQUE" target="_blank" style="color:#38bdf8; text-decoration:none;">GitHub profile</a> for more exciting projects and contributions.
+</p>
+</div>
+
+</section>
+
+<section id="skills">
+<h2 class="section-title">Technical Skills</h2>
+
+<div class="skills-list">
+
+<div class="card">
+<h3>Languages</h3>
+<p>C++, JavaScript, Java, Python, PHP</p>
+</div>
+
+<div class="card">
+<h3>Frontend</h3>
+<p>React, HTML, CSS, Bootstrap</p>
+</div>
+
+<div class="card">
+<h3>Backend</h3>
+<p>Node.js, Express</p>
+</div>
+
+<div class="card">
+<h3>Databases</h3>
+<p>MySQL, MongoDB</p>
+</div>
+
+<div class="card">
+<h3>Core</h3>
+<p>Data Structures & Algorithms, OOP, Time Complexity</p>
+</div>
+
+</div>
+</section>
+
+<section id="achievements">
+<h2 class="section-title">Achievements & Certifications</h2>
+<div class="achievement-grid">
+
+<div class="achievement-card">
+<div class="achievement-icon">🏆</div>
+<h3>Problem Solving</h3>
+<p style="margin-top:10px; color:#94a3b8;">
+Solved 500+ DSA problems across various platforms
+</p>
+</div>
+
+<div class="achievement-card">
+<div class="achievement-icon">🎯</div>
+<h3>Project Development</h3>
+<p style="margin-top:10px; color:#94a3b8;">
+Built and deployed 10+ full-stack applications
+</p>
+</div>
+
+<div class="achievement-card">
+<div class="achievement-icon">💡</div>
+<h3>Technical Writing</h3>
+<p style="margin-top:10px; color:#94a3b8;">
+Sharing knowledge through technical blogs and documentation
+</p>
+</div>
+
+<div class="achievement-card">
+<div class="achievement-icon">🚀</div>
+<h3>Code Optimization</h3>
+<p style="margin-top:10px; color:#94a3b8;">
+Expertise in optimizing code for better performance and scalability
+</p>
+</div>
+
+<div class="achievement-card">
+<div class="achievement-icon">🤝</div>
+<h3>Team Collaboration</h3>
+<p style="margin-top:10px; color:#94a3b8;">
+Active contributor to open-source projects and team initiatives
+</p>
+</div>
+
+<div class="achievement-card">
+<div class="achievement-icon">📚</div>
+<h3>Continuous Learning</h3>
+<p style="margin-top:10px; color:#94a3b8;">
+Staying updated with latest technologies and industry trends
+</p>
+</div>
+
+</div>
+</section>
+
+<section id="contact">
+<h2 class="section-title">Let's Connect</h2>
+<div class="card" style="text-align:center;">
+<p style="font-size:18px; margin-bottom:20px; color:#94a3b8;">
+I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
+</p>
+<div class="contact-links">
+<a href="mailto:nafishahaque4@gmail.com" target="_blank">📧 Email</a>
+<a href="https://github.com/NAFISHAHAQUE" target="_blank">💻 GitHub</a>
+<a href="https://linkedin.com/in/nafisha-haque" target="_blank">💼 LinkedIn</a>
+</div>
+</div>
+</section>
+
+<footer>
+© 2026 Nafisha Haque | Professional Developer Portfolio
+</footer>
+
+</body>
+</html>
